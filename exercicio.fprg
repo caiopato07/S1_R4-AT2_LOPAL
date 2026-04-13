@@ -4,29 +4,25 @@
         <attribute name="name" value="&#233;Par"/>
         <attribute name="authors" value="I1HSA"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-04-13 08:20:56 "/>
+        <attribute name="saved" value="2026-04-13 10:04:22 "/>
         <attribute name="created" value="STFIU0E7RUNGUDUxMk4xMjYyODIxOzIwMjYtMDQtMTM7IjA4OjEzOjMxICI7MjQwNQ=="/>
-        <attribute name="edited" value="STFIU0E7RUNGUDUxMk4xMjYyODIxOzIwMjYtMDQtMTM7IjA4OjIwOjU2ICI7MTsyNTE4"/>
+        <attribute name="edited" value="STFIU0E7RUNGUDUxMk4xMjYyODIxOzIwMjYtMDQtMTM7IjEwOjAzOjQ1ICI7MTtJMUhTQTtFQ0ZQNTEyTjEyNjI4MjE7MjAyNi0wNC0xMzsiMDk6MTI6MTAgIjtmbG93Z29yaXRobS5mcHJnOzY3MDk="/>
+        <attribute name="edited" value="STFIU0E7RUNGUDUxMk4xMjYyODIxOzIwMjYtMDQtMTM7IjEwOjA0OjIyICI7MjsyNTA3"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <declare name="num" type="Integer" array="False" size=""/>
-            <output expression="&quot;Digite um n&#250;mero:&quot;" newline="True"/>
-            <input variable="num"/>
-            <if expression="num%2=0">
+            <declare name="valor, valorDesconto, valorTotal" type="Real" array="False" size=""/>
+            <output expression="&quot;Digite o Valor da compra:&quot;" newline="True"/>
+            <input variable="valor"/>
+            <assign variable="valorDesconto" expression="valor*0.02"/>
+            <if expression="valor &gt;=150">
                 <then>
-                    <output expression="&quot;O n&#250;mero &#233; par&quot;" newline="True"/>
+                    <assign variable="valorTotal" expression="valor-valorDesconto"/>
+                    <output expression="&quot;O valor do desconto &#233; de &quot;&amp;valorDesconto&amp;&quot;. O valor total &#233; de &quot;&amp;valorTotal&amp;&quot;.&quot;" newline="True"/>
                 </then>
                 <else>
-                    <if expression="num%2=1">
-                        <then>
-                            <output expression="&quot;O n&#250;mero &#233; &#237;mpar&quot;" newline="True"/>
-                        </then>
-                        <else>
-                            <output expression="&quot;Resposta inv&#225;lida!&quot;" newline="True"/>
-                        </else>
-                    </if>
+                    <output expression="&quot;O valor do cashback &#233; de &quot;&amp;valorDesconto&amp;&quot;. O valor total &#233; de &quot;&amp;valor&amp;&quot;.&quot;" newline="True"/>
                 </else>
             </if>
         </body>
